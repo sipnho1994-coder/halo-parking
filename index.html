@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quản lý giữ xe - Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <h1 class="mb-3">Phần mềm quản lý giữ xe (Web)</h1>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <form id="formAdd" class="row g-2 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label">Biển số</label>
+          <input type="text" id="plate" class="form-control" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Chủ</label>
+          <input type="text" id="owner" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Loại xe</label>
+          <select id="vehicle_type" class="form-select">
+            <option>Xe máy</option>
+            <option>Ô tô</option>
+            <option>Xe đạp</option>
+            <option>Khác</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary" id="btnAdd">Thêm xe vào</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5>Xe đang gửi</h5>
+      <table class="table table-striped" id="tblParked">
+        <thead>
+          <tr>
+            <th>ID</th><th>Biển số</th><th>Chủ</th><th>Loại</th><th>Thời gian vào</th><th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for p in parked %}
+          <tr data-id="{{ p['id'] }}">
+            <td>{{ p['id'] }}</td>
+            <td>{{ p['plate'] }}</td>
+            <td>{{ p['owner'] }}</td>
+            <td>{{ p['vehicle_type'] }}</td>
+            <td>{{ p['entry_time'] }}</td>
+            <td><button class="btn btn-sm btn-success btn-exit">Cho ra</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div id="status" class="mt-2 text-muted"></div>
+    </div>
+  </div>
+
+  <div class="text-end">
+    <a href="/history" class="btn btn-outline-secondary">Xem lịch sử (trang)</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
